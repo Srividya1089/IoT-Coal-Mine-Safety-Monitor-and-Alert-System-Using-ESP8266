@@ -12,7 +12,7 @@
 ## Project Overview & Scope
 Underground coal mines face severe hazards from methane leaks, toxic gases, and sudden heat spikes, where delayed detection can lead to explosions or asphyxiation. Conventional standalone alarms only warn workers on-site without alerting surface supervisors. Built during Diploma industrial training, this IoT safety monitor combines multi-sensor hazard detection, immediate local evacuation warnings, an on-device HTTP web server, and automated cloud logging.
 
-- **Completed:** Modular Zero-PCB / dual-rail power distribution, ESP8266 sensor interfacing (MQ-2, MQ-135, DHT11), 0.96" I²C OLED status UI, buzzer + Red LED alarm stage, embedded HTTP web server (`code.ino`), and 4-field ThingSpeak cloud telemetry.
+- **Completed:** Modular Zero-PCB / dual-rail power distribution, ESP8266 sensor interfacing (MQ-2, MQ-135, DHT11), 0.96" I²C OLED status UI, buzzer + Red LED alarm stage, embedded HTTP web server (`src/code.ino`), and 4-field ThingSpeak cloud telemetry.
 - **Measured Performance:** Continuous **1-second** local sensor polling and OLED refresh, **2-second** auto-refreshing local web dashboard (Port 80), and automated **20-second** ThingSpeak cloud uploads with Wi-Fi auto-reconnect.
 - **Purpose:** Demonstrates end-to-end embedded sensor interfacing, dual-rail power stability for heated gas sensors, and hybrid local + cloud IoT alerting.
 
@@ -27,7 +27,7 @@ Underground coal mines face severe hazards from methane leaks, toxic gases, and 
 ![System Block Diagram](Block_Diagram.jpeg)
 
     [ MQ-2 Gas Sensor (A0) ] ──────┐
-    [ MQ-135 Air Quality (D6) ] ───┼──► [ ESP8266 NodeMCU (ESP-12E) ] ──► [ 0.96" I2C OLED (D1/D2) ]
+    [ MQ-135 Air Quality (D6) ] ───┼──► [ ESP8266 NodeMCU (ESP-12E) ] ──► [ 0.96" I²C OLED (D1/D2) ]
     [ DHT11 Temp & Hum (D5) ] ─────┘                 │                ──► [ Buzzer (D7) & Red LED (D0) ]
                                                      │
                                           [ Threshold & Alert Logic ]
@@ -98,7 +98,7 @@ Underground coal mines face severe hazards from methane leaks, toxic gases, and 
    - `Adafruit SSD1306`
    - `DHT sensor library` (and `Adafruit Unified Sensor`)
    - `ThingSpeak`
-3. Open `code.ino` and replace the credential placeholders with your own Wi-Fi and ThingSpeak values:
+3. Open `src/code.ino` and replace the credential placeholders with your own Wi-Fi and ThingSpeak values:
 
        const char* ssid = "YOUR_WIFI_SSID";
        const char* password = "YOUR_WIFI_PASSWORD";
@@ -116,7 +116,8 @@ Underground coal mines face severe hazards from methane leaks, toxic gases, and 
 ## Repository Structure
 
     IoT-Coal-Mine-Safety-Monitor-and-Alert-System-Using-ESP8266/
-    ├── code.ino                 # Main ESP8266 firmware (sensors, OLED, Web Server, ThingSpeak)
+    ├── src/
+    │   └── main.ino             # Main ESP8266 firmware (sensors, OLED, Web Server, ThingSpeak)
     ├── Block_Diagram.jpeg       # System architecture block diagram
     ├── Hardware_Module.jpeg     # Assembled hardware prototype
     ├── Thingspeak.jpeg          # Live 4-field ThingSpeak cloud dashboard
