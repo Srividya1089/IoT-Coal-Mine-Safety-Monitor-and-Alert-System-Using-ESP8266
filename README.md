@@ -62,9 +62,10 @@ Underground coal mines face severe hazards from methane leaks, toxic gases, and 
 1. **Sensor Acquisition:** Polls temperature and humidity from the DHT11, reads raw 10-bit gas concentration from the MQ2 (`analogRead`), and checks the digital air-quality state from the MQ135 every second.
 2. **Threshold & Alert Logic:** Evaluates readings against safety limits (`gasThreshold = 600`, `tempThreshold = 40.0 °C`, or `mq135State == HIGH`). Triggers the buzzer and LED while flagging the exact hazard (`HIGH GAS!`, `TOXIC AIR!`, or `HIGH TEMP!`).
 3. **OLED & Local Web Dashboard:** Renders live values and an inverted-contrast alert banner on the OLED screen, while serving an auto-refreshing HTML dashboard (`<meta http-equiv='refresh' content='2'>`) on the NodeMCU's local IP address.
-4. **Cloud Telemetry:** Automatically reconnects Wi-Fi if dropped and pushes all four parameters (`Temp`, `Hum`, `MQ2`, `MQ135`) to ThingSpeak every 20 seconds for remote graphing and historical tracking.
+4. **Cloud Telemetry:** Automatically reconnects Wi-Fi if dropped and pushes all four parameters (`Temp`, `Hum`, `MQ2`, `MQ135`) to Thingspeak every 20 seconds for remote graphing and historical tracking.
 
 ## Experimental Results
+
 <img width="1599" height="799" alt="Thinkspeak" src="https://github.com/user-attachments/assets/6d3364fd-05e7-4d1e-a5ad-4d48d470741a" />
 
 ### Sample Observed Outputs
