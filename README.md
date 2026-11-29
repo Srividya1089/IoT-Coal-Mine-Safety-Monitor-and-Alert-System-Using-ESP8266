@@ -11,14 +11,14 @@ Underground coal mines face severe hazards from methane leaks, toxic gases, and 
 - **Purpose:** Demonstrates end-to-end embedded hardware interfacing, power stability management, and dual local-cloud IoT alerting for industrial safety applications.
 
 ## Hardware Build & Power Architecture
-
+![Hardware Prototype](Module.jpeg)
 - **Microcontroller Core:** ESP8266 NodeMCU (ESP-12E) handling analog/digital sensor acquisition, I²C display rendering, local web hosting, and Wi-Fi telemetry.
 - **Dual-Rail Power Management:** Separates the `3V3` logic rail (OLED display and DHT11) from the `Vin` (5V) high-current rail powering the MQ2 and MQ135 internal heating coils to prevent voltage drops and brownout resets.
 - **Gas & Environmental Sensing Stage:** Analog MQ2 sensor (`A0`) for combustible gases (methane, LPG, smoke), digital MQ135 sensor (`D6`) for toxic air quality thresholds, and DHT11 (`D5`) for ambient temperature and humidity.
 - **Local Alert & Display Stage:** 0.96-inch I²C OLED (`128×64`) for live telemetry and inverted-color danger banners, paired with an active buzzer (`D7`) and warning LED (`D0`) for immediate audio-visual evacuation cues.
 
 ## System Architecture
-
+![System Block Diagram](Block_diagram.jpeg)
 ```text
 [ MQ2 Gas Sensor (A0) ] ──────┐
 [ MQ135 Air Quality (D6) ] ───┼──► [ ESP8266 NodeMCU (ESP-12E) ] ──► [ 0.96" I2C OLED (D1/D2) ]
@@ -65,6 +65,7 @@ Underground coal mines face severe hazards from methane leaks, toxic gases, and 
 4. **Cloud Telemetry:** Automatically reconnects Wi-Fi if dropped and pushes all four parameters (`Temp`, `Hum`, `MQ2`, `MQ135`) to ThingSpeak every 20 seconds for remote graphing and historical tracking.
 
 ## Experimental Results
+<img width="1599" height="799" alt="Thinkspeak" src="https://github.com/user-attachments/assets/6d3364fd-05e7-4d1e-a5ad-4d48d470741a" />
 
 ### Sample Observed Outputs
 
@@ -113,8 +114,10 @@ Upload OK
 
 ```text
 iot-coal-mine-safety-system/
-├── coal_mine_safety.ino        # Main ESP8266 firmware (sensors, OLED, Web Server, ThingSpeak)
-├── circuit_diagram.jpg         # Breadboard wiring and hardware setup
+├── code.ino        # Main ESP8266 firmware (sensors, OLED, Web Server, Thingspeak)
+├── Block_diagram.jpeg          # System architecture block diagram
+├── Module.jpeg                 # Breadboard hardware prototype
+├── Thinkspeak.jpeg             # Live 4-field Thingspeak cloud dashboard
 └── README.md                   # Architecture, GPIO pinouts, BOM, and test results
 ```
 
