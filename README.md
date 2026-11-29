@@ -1,6 +1,13 @@
 # IoT-Based Coal Mine Safety Monitoring and Alerting System
 
-A real-time, Wi-Fi-enabled embedded safety monitoring prototype built around the **ESP8266 (NodeMCU)** that fuses combustible gas, air quality, and climate sensing with instant local alarms, a live web dashboard, and ThingSpeak cloud telemetry.
+![Status](https://img.shields.io/badge/Status-Completed%20Prototype-brightgreen)
+![Platform](https://img.shields.io/badge/Platform-ESP8266%20NodeMCU-red?logo=espressif&logoColor=white)
+![Domain](https://img.shields.io/badge/Domain-IoT%20%7C%20Industrial%20Safety-blueviolet)
+![Built](https://img.shields.io/badge/Built-Diploma%203rd%20Year-blue)
+
+> A real-time, Wi-Fi-enabled embedded safety monitoring prototype built around the ESP8266 (NodeMCU) that fuses combustible gas, air quality, and climate sensing with instant local alarms, a live web dashboard, and ThingSpeak cloud telemetry.
+
+![Hardware Prototype](Module.jpeg)
 
 ## Project Overview & Scope
 
@@ -66,8 +73,6 @@ Underground coal mines face severe hazards from methane leaks, toxic gases, and 
 
 ## Experimental Results
 
-<img width="1599" height="799" alt="Thinkspeak" src="https://github.com/user-attachments/assets/6d3364fd-05e7-4d1e-a5ad-4d48d470741a" />
-
 ### Sample Observed Outputs
 
 | Test Condition | Temp / Hum | MQ2 Value | MQ135 State | OLED / Web Status | Buzzer & LED |
@@ -111,17 +116,16 @@ Upload OK
 - **Sensor Pre-Heating & Calibration:** MQ-series sensors require a warm-up period to stabilize and output raw ADC values; future versions can convert readings into calibrated PPM curves and add an external Li-Ion battery with a 5V buck-boost regulator.
 - **Automated Mitigation:** Adding relay-controlled exhaust fans and SMS/Telegram emergency alerts would transition the system from passive monitoring to active hazard mitigation.
 
-## Repository Structure
+## ## Repository Structure
 
 ```text
 iot-coal-mine-safety-system/
-├── code.ino        # Main ESP8266 firmware (sensors, OLED, Web Server, Thingspeak)
+├── coal_mine_safety.ino        # Main ESP8266 firmware (sensors, OLED, Web Server, ThingSpeak)
 ├── Block_diagram.jpeg          # System architecture block diagram
 ├── Module.jpeg                 # Breadboard hardware prototype
-├── Thinkspeak.jpeg             # Live 4-field Thingspeak cloud dashboard
+├── Thinkspeak.jpeg             # Live 4-field ThingSpeak cloud dashboard
 └── README.md                   # Architecture, GPIO pinouts, BOM, and test results
 ```
-
 *Complete project report and presentation slides are available upon request.*
 
 ## Contributors
